@@ -98,3 +98,59 @@ int conectarPessoas(Rede *rede, int a, int b) {
     // retorna verdadeiro, ou seja, foi possível conectar as duas pessoas
     return 1;
 }
+
+// função que imprime a rede inteira, com o nome de cada pessoa e os vizinhos de cada um
+void imprimirRede(Rede *rede) {
+    // percorre todas as posições ocupadas da rede
+    for (int i = 0; i < rede->total; i++) {
+        // imprime o nome da pessoa do índice atual
+        printf("%s: ", rede->pessoas[i].nome);
+
+        // cria uma variável que guarda o número de vizinhos da pessoa do índice atual
+        int quantidadeVizinhos = 0;
+
+        // cria um ponteiro que começa no primeiro vizinho da pessoa para percorrer todos os vizinhos de cada pessoa, sem alterar o ínicio da lista
+        No* atual = rede->pessoas[i].vizinhos;
+
+        // percorre todos os vizinhos da pessoa
+        while (atual != NULL) {
+            // incrementa um na variável quantidadeVizinhos
+            quantidadeVizinhos++;
+            // aponta para o próximo vizinho
+            atual = atual->prox;
+        }
+
+        // aponta de volta para o primeiro vizinho
+        atual = rede->pessoas[i].vizinhos;
+
+        // verifica se a pessoa não tem vizinhos
+        if (quantidadeVizinhos == 0) {
+            printf("Sem conexões.\n");
+        }
+        // verifica se a pessoa tem só um vizinho
+        else if (quantidadeVizinhos == 1) {
+            printf("%s.\n", rede->pessoas[atual->indice].nome);
+        }
+        // verifica se a pessoa tem mais de um vizinho
+        else {
+            // percorre a quantidade vizinhos
+            for (int j = 0; j < quantidadeVizinhos; j++) {
+                // verifica se o índice atual é o último vizinho
+                if (j == quantidadeVizinhos - 1) {
+                    printf("e %s.\n", rede->pessoas[atual->indice].nome);
+                }
+                // verifica se o índice atual é o penúltimo vizinho
+                else if (j == quantidadeVizinhos - 2) {
+                    printf("%s ", rede->pessoas[atual->indice].nome);
+                }
+                // verifica se o índice atual não é o penúltimo ou último vizinho
+                else {
+                    printf("%s, ", rede->pessoas[atual->indice].nome);
+                } 
+                // avança para o próximo vizinho da pessoa
+                atual = atual->prox;
+            }    
+        }
+        
+    }
+}
