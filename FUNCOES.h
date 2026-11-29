@@ -155,3 +155,27 @@ void imprimirRede(Rede *rede) {
         
     }
 }
+
+// função que deixa a fila vazia
+void inicializarFila(Fila *fila) {
+    // inicializa o início e fim da fila na posição 0
+    fila->inicio = 0;
+    fila->fim = 0;
+}
+
+// função que verifica se a fila está vazia
+int filaVazia(Fila *fila) {
+    // retorna 1 se estiver ou 0 se não estiver, quando os dois são iguais, não sobrou ninguém na fila
+    return fila->inicio == fila->fim;
+}
+
+// função que coloca o índice  de uma pessoa no fim da fila
+void enfileirar(Fila *fila, int pessoa) {
+    // grava a pessoa na posição fim, que é sempre a primeira posição livre da fila
+    fila->itens[fila->fim] = pessoa;
+
+    // avança o fim para a próxima posição livre, onde o próximo vai entrar
+    fila->fim++;
+}
+
+
