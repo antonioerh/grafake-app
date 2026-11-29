@@ -3,6 +3,7 @@ Rede* criaRede(void) {
     // aloca memória para a rede
     Rede* rede = (Rede*)malloc(sizeof(Rede));
 
+    // verifica se foi possível alocar memória para a nova rede
     if (rede == NULL) {
   	    printf("Não foi possível alocar memória!\n");
     }
