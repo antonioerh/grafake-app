@@ -58,3 +58,43 @@ int inserirPessoa(Rede *rede, const char *nome) {
     // retorna a posição em que a pessoa foi inserida
     return posicao;
 }
+
+// função que faz a conexão nos dois sentidos de duas pessoas e retorna se foi possível conectar ou não
+int conectarPessoas(Rede *rede, int a, int b) {
+    // aloca memória para o nó que coloca o b nos vizinhos de a
+    No* novoA = (No*)malloc(sizeof(No));
+
+    // verifica se foi possível alocar memória para o nó
+    if (novoA == NULL) {
+        printf("Não foi possível alocar memória.\n");
+        // retorna 0 que significa falso, ou seja, não foi possível conectar
+        return 0;
+    }
+
+    // guarda o valor de b no índice do novo nó
+    novoA->indice = b;
+    // aponta o prox do nó para os vizinhos da pessoa
+    novoA->prox = rede->pessoas[a].vizinhos;
+    // a lista de vizinhos de a passa a apontar para o novo nó
+    rede->pessoas[a].vizinhos = novoA;
+
+    // aloca memória para o nó que coloca o a nos vizinhos de b
+    No* novoB = (No*)malloc(sizeof(No));
+
+    // verifica se foi possível alocar memória para o nó
+    if (novoB == NULL) {
+        printf("Não foi possível alocar memória.\n");
+        // retorna 0 que significa falso, ou seja, não foi possível conectar
+        return 0;
+    }
+
+    // guarda o valor de a no índice do novo nó
+    novoB->indice = a;
+    // aponta o prox do nó para os vizinhos da pessoa
+    novoB->prox = rede->pessoas[b].vizinhos;
+    // a lista de vizinhos de b passa a apontar para o novo nó
+    rede->pessoas[b].vizinhos = novoB;
+
+    // retorna verdadeiro, ou seja, foi possível conectar as duas pessoas
+    return 1;
+}
