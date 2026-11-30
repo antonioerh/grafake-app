@@ -189,3 +189,62 @@ int desenfileirarFila(Fila *fila) {
     // retorna o índice da antiga primeira pessoa da fila
     return pessoa;
 }
+
+// função que simula a fake news se espalhando a partir da origem, preenche dia e pai de cada pessoa e retorna o maior dia, ou seja, em quantos dias a notícia parou de se espalhar
+int propagarNoticia(Rede *rede, int origem) {
+    // limpa os resultados de simulações anteriores, para que cada chamada comece do zero
+    for (int i = 0; i < rede->total; i++) {
+        // define o dia de todas as pessoas com um que não existe, para representar "ainda não recebeu"
+        rede->pessoas[i].dia = -1;
+        // define o pai de todas as pessoas com um que não existe, para representar "ainda não tem pai"
+        rede->pessoas[i].pai = -1;
+
+    }
+
+    // cria uma fila
+    Fila fila;
+    // inicializa a fila
+    inicializarFila(&fila);
+    // marca o dia como 0 para a pessoa que é a origem da notícia
+    rede->pessoas[origem].dia = 0;
+    // adiciona essa pessoa na fila
+    enfileirarFila(&fila, origem);
+    // determina o maior dia como 0, pois a notícia ainda não se espalhou
+    int maiorDia = 0;
+
+    // roda um loop que só acaba quando a fila estiver vazia
+    while (!filaVazia(&fila)) {
+        // tira a primeira pessoa da fila e a guarda em uma variável
+        int u = desenfileirarFila(&fila);
+
+        // cria um ponteiro que aponta para a lista de vizinhos dessa pessoa
+        No *atual = rede->pessoas[u].vizinhos;
+
+        // roda um loop até percorrer por todos os vizinhos da pessoa
+        while (atual != NULL) {
+            // guarda em uma variável o índice do vizinho atual
+            int v = atual->indice;
+
+            // verifica se o vizinho não recebeu a notícia e não está bloqueado de receber a notícia
+            if (rede->pessoas[v].dia == -1 && !rede->pessoas[v].bloqueado) {
+                // declara que o dia do vizinho é o dia da pessoa que passou a notícia + um dia
+                rede->pessoas[v].dia = rede->pessoas[u].dia + 1;
+                // declara o pai do vizinho como a pessoa que passou a notícia para ela
+                rede->pessoas[v].pai = u;
+
+                // verifica se o dia do vizinho é maior do que a variável maiorDia
+                if (rede->pessoas[v].dia > maiorDia) {
+                    // declara a variável maiorDia como o dia do vizinho atual
+                    maiorDia = rede->pessoas[v].dia;
+                }
+
+                // coloca o vizinho na fila para repassar a notícia nos próximos dias
+                enfileirarFila(&fila, v);
+            }
+            // aponta para o próximo vizinho da pessoa
+            atual = atual->prox;
+        }
+    }
+    // retorna o valor da variável maiorDia
+    return maiorDia;
+}
