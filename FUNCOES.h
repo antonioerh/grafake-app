@@ -1,3 +1,8 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "MODELOS.h"
+
 // função que cria a rede
 Rede* criaRede(void) {
     // aloca memória para a rede
@@ -62,6 +67,12 @@ int inserirPessoa(Rede *rede, const char *nome) {
 
 // função que faz a conexão nos dois sentidos de duas pessoas e retorna se foi possível conectar ou não
 int conectarPessoas(Rede *rede, int a, int b) {
+    // verifica se as pessoas passadas na função são inválidas ou uma igual a outra
+    if (a < 0 || a >= rede->total || b < 0 || b >= rede->total || a == b) {
+        // retorna 0 que significa falso, ou seja, não foi possível conectar
+        return 0;
+    }
+
     // aloca memória para o nó que coloca o b nos vizinhos de a
     No* novoA = (No*)malloc(sizeof(No));
 
