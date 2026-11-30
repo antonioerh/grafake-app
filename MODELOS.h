@@ -1,3 +1,6 @@
+#ifndef MODELOS_H
+
+#define MODELOS_H
 #define MAX_NOME 30
 #define MAX_PESSOAS 100
 
@@ -26,3 +29,5 @@ typedef struct {
     int inicio;
     int fim;
 } Fila;
+
+#endif
