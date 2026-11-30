@@ -191,7 +191,13 @@ int desenfileirarFila(Fila *fila) {
 }
 
 // função que simula a fake news se espalhando a partir da origem, preenche dia e pai de cada pessoa e retorna o maior dia, ou seja, em quantos dias a notícia parou de se espalhar
+// a função retorna -1 se a origem for inválida
 int propagarNoticia(Rede *rede, int origem) {
+    // verifica se a origem é inválida
+    if (origem < 0 || origem >= rede->total) {
+        return -1;
+    }
+
     // limpa os resultados de simulações anteriores, para que cada chamada comece do zero
     for (int i = 0; i < rede->total; i++) {
         // define o dia de todas as pessoas com um que não existe, para representar "ainda não recebeu"
@@ -251,6 +257,12 @@ int propagarNoticia(Rede *rede, int origem) {
 
 // função que imprime quem recebeu a notícia em cada dia e se a rede inteira foi atingida ou quantos ficaram de fora
 void imprimirDias(Rede *rede, int maiorDia) {
+    // verifica se a origem é inválida, porque se for, não há simulação para mostrar
+    if (maiorDia == -1) {
+        printf("A pessoa da origem não existe.\n");
+        return;
+    }
+
     // percorre todos os dias em que a notícia se espalhou
     for (int dia = 0; dia <= maiorDia; dia++) {
         // imprime o dia atual
