@@ -248,3 +248,75 @@ int propagarNoticia(Rede *rede, int origem) {
     // retorna o valor da variável maiorDia
     return maiorDia;
 }
+
+// função que imprime quem recebeu a notícia em cada dia e se a rede inteira foi atingida ou quantos ficaram de fora
+void imprimirDias(Rede *rede, int maiorDia) {
+    // percorre todos os dias em que a notícia se espalhou
+    for (int dia = 0; dia <= maiorDia; dia++) {
+        // imprime o dia atual
+        printf("Dia %d: ", dia);
+
+        // cria uma variável que vai guardar a quantidade de pessoas que receberam a notícia no dia atual, para saber quem é o penúltimo e o último do dia
+        int quantidadePessoas = 0;
+        // percorre todas as posições ocupadas da rede
+        for (int i = 0; i < rede->total; i++) {
+            // verifica se o dia da pessoa atual é igual ao dia atual
+            if (rede->pessoas[i].dia == dia) {
+                // incrementa um na variável quantidadePessoas
+                quantidadePessoas++;
+            }
+        }
+
+        // cria uma variável que vai guardar quantas pessoas do dia atual já foram impressas, para saber quem é o penúltimo e o último do dia
+        int impressas = 0;
+
+        // percorre todas as posições ocupadas da rede
+        for (int i = 0; i < rede->total; i++) {
+            // verifica se o dia da pessoa atual é igual ao dia atual
+            if (rede->pessoas[i].dia == dia) {
+                // verifica se existe só uma pessoa no dia atual
+                if (quantidadePessoas == 1) {
+                    printf("%s.", rede->pessoas[i].nome);
+                }
+                // verifica se é a última pessoa do dia
+                else if (impressas == quantidadePessoas - 1) {
+                    printf("e %s.", rede->pessoas[i].nome);
+                }
+                // verifica se é a penúltima pessoa do dia
+                else if (impressas == quantidadePessoas - 2) {
+                    printf("%s ", rede->pessoas[i].nome);
+                }
+                // verifica se a pessoa não é a única, penúltima ou última do dia
+                else {
+                    printf("%s, ", rede->pessoas[i].nome);
+                }
+                // incrementa um na variável impressas
+                impressas++;
+            }
+        }
+        // quebra de linha depois que imprimir tudo do dia atual
+        printf("\n");
+    }
+
+    // cria uma variável que vai guardar a quantidade de pessoas que não receberam a notícia
+    int naoRecebeu = 0;
+
+    // percorre todas as posições ocupadas da rede
+    for (int i = 0; i < rede->total; i++) {
+        // verifica se a pessoa atual não recebeu a notícia
+        if (rede->pessoas[i].dia == -1) {
+            // incrementa em um a variável naoRecebeu
+            naoRecebeu++;
+        }
+    }
+
+    // verifica se todo mundo recebeu a notícia
+    if (naoRecebeu == 0 && maiorDia > 0) {
+        printf("\nRede inteira atingida em %d dias.\n", maiorDia);    
+    }
+    // verifica se alguém não recebeu a notícia
+    else {
+        printf("\nA notícia se espalhou por %d dias.\n%d pessoa(s) não recebeu(ram) a notícia.\n", maiorDia, naoRecebeu);  
+    }
+    
+}
