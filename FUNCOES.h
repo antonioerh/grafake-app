@@ -170,7 +170,7 @@ int filaVazia(Fila *fila) {
 }
 
 // função que coloca o índice  de uma pessoa no fim da fila
-void enfileirar(Fila *fila, int pessoa) {
+void enfileirarFila(Fila *fila, int pessoa) {
     // grava a pessoa na posição fim, que é sempre a primeira posição livre da fila
     fila->itens[fila->fim] = pessoa;
 
@@ -178,4 +178,14 @@ void enfileirar(Fila *fila, int pessoa) {
     fila->fim++;
 }
 
+// função que tira a primeira pessoa da fila e retorna o índice dela
+int desenfileirarFila(Fila *fila) {
+    // guarda a primeira pessoa da fila em uma variável
+    int pessoa = fila->itens[fila->inicio];
 
+    // avança o início da fila
+    fila->inicio++;
+
+    // retorna o índice da antiga primeira pessoa da fila
+    return pessoa;
+}
