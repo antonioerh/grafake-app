@@ -341,5 +341,22 @@ void imprimirDias(Rede *rede, int maiorDia) {
     else {
         printf("\nA notícia se espalhou por %d dias.\n%d pessoa(s) não recebeu(ram) a notícia.\n", maiorDia, naoRecebeu);  
     }
-    
+}
+
+// função que retorna a quantidade de pessoas que foram alcançadas pela notícia
+int contarAlcancados(Rede *rede) {
+    // cria uma variável que vai guardar a quantidade de pessoas alcançadas pela notícia
+    int alcancados = 0;
+
+    // percorre todas as posições ocupadas na rede
+    for (int i = 0; i < rede->total; i++) {
+        // verifica se a pessoa atual recebeu a notícia
+        if (rede->pessoas[i].dia != -1) {
+            // incrementa em um a variável alcancados
+            alcancados++;
+        }
+    }
+
+    // retorna o valor da variável alcancados
+    return alcancados;
 }
