@@ -360,3 +360,35 @@ int contarAlcancados(Rede *rede) {
     // retorna o valor da variável alcancados
     return alcancados;
 }
+
+// função que compara a propagação da notícia sem bloqueio e com uma pessoa bloqueada pela checagem de fatos
+void checarFatos(Rede *rede, int origem, int bloqueada) {
+    // verifica se os dados passados para a função são inválidos
+    if (origem < 0 || origem >= rede->total || bloqueada < 0 || bloqueada >= rede->total || origem == bloqueada) {
+        printf("Dados inválidos\n");
+        return;
+    }
+
+    // guarda a quantidade de dias que a notícia se espalhou antes de fazer a checagem dos fatos
+    int diasAntes = propagarNoticia(rede, origem);
+    // guarda a quantidade de pessoas alcançadas antes de fazer a checagem dos fatos
+    int alcancadosAntes = contarAlcancados(rede);
+
+    // bloqueia a pessoa escolhida pela checagem de fatos, assim ela não recebe nem repassa a notícia
+    rede->pessoas[bloqueada].bloqueado = 1;
+
+    // guarda a quantidade de dias que a notícia se espalhou depois de fazer a checagem dos fatos
+    int diasDepois = propagarNoticia(rede, origem);
+    // guarda a quantidade de pessoas alcançadas depois de fazer a checagem dos fatos
+    int alcancadosDepois = contarAlcancados(rede);
+
+    // imprime a quantidade de dias que a notícia se espalhou e a quantidade de pessoas alcançadas antes da checagem dos fatos
+    printf("Sem checagem: %d dia(s), %d pessoa(s) alcançada(s).\n", diasAntes, alcancadosAntes);
+    // imprime a pessoa bloqueada, a quantidade de dias que a notícia se espalhou e a quantidade de pessoas alcançadas pela notícia depois da checagem dos fatos
+    printf("Bloqueando %s: %d dia(s), %d pessoa(s) alcançada(s).\n", rede->pessoas[bloqueada].nome, diasDepois, alcancadosDepois);
+    // imprime a quantidade de pessoas protegidas depois de fazer a checagem dos fatos
+    printf("Pessoas protegidas: %d\n", alcancadosAntes - alcancadosDepois);
+
+    // desbloqueia a pessoa bloqueada para deixar a rede da mesma forma antes da checagem
+    rede->pessoas[bloqueada].bloqueado = 0;
+}
