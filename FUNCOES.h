@@ -482,3 +482,36 @@ void dfs(Rede *rede, int pessoa, int visitado[]) {
         atual = atual->prox;
     }
 }
+
+// função que imprime cada bolha e devolve quantas bolhas existem
+int imprimirBolhas(Rede *rede) {
+    // cria vetor que marca quem já foi visitado
+    int visitado[MAX_PESSOAS];
+
+    // percorre todas as pessoas da rede
+    for (int i = 0; i < rede->total; i++) {
+        // marca cada pessoa como não visitado
+        visitado[i] = 0;
+    }
+
+    // declara uma variável que vai guardar a quantidade de bolhas na rede
+    int bolhas = 0;
+
+    // percorre todas as pessoas da rede
+    for (int i = 0; i < rede->total; i++) {
+        // verifica se a pessoa atual não foi visitada
+        if (!visitado[i]) {
+            // incrementa em um a variável bolhas
+            bolhas++;
+            // imprime o valor da bolha atual
+            printf("Bolha %d: ", bolhas);
+            // visita e imprime todas as pessoas da bolha a partir da pessoa atual, marcando elas para não serem contadas de novo
+            dfs(rede, i, visitado);
+            // quebra de linha para começar a próxima bolha
+            printf("\n");
+        }
+    }
+
+    // retorna o número de bolhas na rede
+    return bolhas;
+}
