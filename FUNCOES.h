@@ -21,7 +21,6 @@ Rede* criaRede(void) {
 	        rede->pessoas[i].vizinhos = NULL; 
 	        rede->pessoas[i].dia = -1;
             rede->pessoas[i].pai = -1;
-            rede->pessoas[i].recebeu = 0;
             rede->pessoas[i].bloqueado = 0;
 	    }
     }
