@@ -515,3 +515,30 @@ int imprimirBolhas(Rede *rede) {
     // retorna o número de bolhas na rede
     return bolhas;
 }
+
+// função que libera a memória da rede, junto com as listas de vizinhos
+void liberarRede(Rede *rede) {
+    // verifica se a rede não existe
+    if (rede == NULL) {
+        // sai da função sem fazer nada
+        return;
+    }
+
+    // percorre todas as pessoas da rede
+    for (int i = 0; i < rede->total; i++) {
+        // cria um ponteiro que aponta para os vizinhos da pessoa atual
+        No *atual = rede->pessoas[i].vizinhos;
+
+        // roda um loop que percorre todos os vizinhos da pessoa atual
+        while (atual != NULL) {
+            // guarda o próximo vizinho em uma variável auxiliar antes de liberar a memória do atual, porque senão se perderia a informação do próximo
+            No *proximo = atual->prox;
+            // libera a memória do vizinho atual
+            free(atual);
+            // aponta o ponteiro principal para o próximo nó da lista, que foi guardado antes do free
+            atual = proximo;
+        }
+    }
+    // libera a memória da rede por último, porque as listas dependem dela
+    free(rede);
+}
