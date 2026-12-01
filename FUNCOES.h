@@ -542,3 +542,18 @@ void liberarRede(Rede *rede) {
     // libera a memória da rede por último, porque as listas dependem dela
     free(rede);
 }
+
+// função que retorna o índice da pessoa passada na função, inserindo ela na rede se ainda não existir
+int obterPessoa(Rede *rede, const char *nome) {
+    // procura a pessoa na rede e guarda o índice dela
+    int indice = buscarPessoa(rede, nome);
+
+    // verifica se a pessoa não foi encontrada na rede
+    if (indice == -1) {
+        // insere a pessoa na rede e guarda o índice dela
+        indice = inserirPessoa(rede, nome);
+    }
+
+    // retorna o índice da pessoa
+    return indice;
+}
