@@ -392,3 +392,67 @@ void checarFatos(Rede *rede, int origem, int bloqueada) {
     // desbloqueia a pessoa bloqueada para deixar a rede da mesma forma antes da checagem
     rede->pessoas[bloqueada].bloqueado = 0;
 }
+
+// função que retorna a pessoa mais provável de ser a origem da notícia
+int pacienteZero(Rede *rede, int infectados[], int quantidade) {
+    // verifica se a lista de pessoas infectadas está vazia
+    if (quantidade <= 0) {
+        // retorna um candidato que não existe, para representar nulo
+        return -1;
+    }
+
+    // declara o melhor candidato por um que não existe, para representar nulo
+    int melhor = -1;
+    // declara a menor distância por uma que não existe, para representar nulo
+    int menorDistancia = -1;
+
+    // percorre pela lista de pessoas supostamente infectadas
+    for (int i = 0; i < quantidade; i++) {
+        // pega o índice da pessoa supostamente infectada na posição i, que será testada como possível origem da notícia
+        int candidato = infectados[i];
+
+        // verifica se o candidato é inválido
+        if (candidato < 0 || candidato >= rede->total) {
+            // retorna um candidato que não existe, para representar nulo
+            return -1;
+        }
+
+        // propaga a notícia partindo do candidato atual
+        propagarNoticia(rede, candidato);
+
+        // declara a variável que guarda o maior dia entre os infectados a partir do candidato atual, começando em 0 porque o próprio candidato tem dia 0
+        int maiorDistancia = 0;
+        // supõe que foi possível alcançar todos
+        int alcancouTodos = 1;
+
+        // percorre pela lista de pessoas supostamente infectadas
+        for (int j = 0; j < quantidade; j++) {
+            // guarda o campo dia da pessoa em uma variável
+            int dia = rede->pessoas[infectados[j]].dia;
+
+            // verifica se a pessoa não recebeu a notícia
+            if (dia == -1) {
+                // marca que a notícia não alcançou todos
+                alcancouTodos = 0;
+                // interrompe o loop pelas pessoas supostamente infectadas, pois o candidato atual não serve mais, porque a notícia não chegou em todos os infectados a partir dele
+                break;
+            }
+
+            // verifica se o dia da pessoa atual é maior do que o já registrado na variável maiorDistancia
+            if (dia > maiorDistancia) {
+                // marca maiorDistancia com o valor do campo dia da pessoa atual
+                maiorDistancia = dia;
+            }
+        }
+
+        // verifica se o candidato atual alcançou todos a partir dele e se o melhor candidato ainda não existe ou se é mais rápido que o melhor candidato até agora
+        if (alcancouTodos && (melhor == -1 || maiorDistancia < menorDistancia)) {
+            // marca como melhor candidato o candidato atual
+            melhor = candidato;
+            // marca a menor distância com o valor da maior distância
+            menorDistancia = maiorDistancia;
+        }
+    }
+    // retorna o valor do melhor candidato
+    return melhor;
+}
