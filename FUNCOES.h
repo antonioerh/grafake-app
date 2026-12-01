@@ -456,3 +456,29 @@ int pacienteZero(Rede *rede, int infectados[], int quantidade) {
     // retorna o valor do melhor candidato
     return melhor;
 }
+
+// função que visita e imprime todas as pessoas da mesma bolha a partir de uma pessoa
+void dfs(Rede *rede, int pessoa, int visitado[]) {
+    // marca a pessoa como visitada antes de olhar os vizinhos, para que nenhum deles visite ela de novo
+    visitado[pessoa] = 1;
+    // imprime o nome da pessoa visitada
+    printf("%s ", rede->pessoas[pessoa].nome);
+
+    // cria um ponteiro que aponta para a lista de vizinhos da pessoa
+    No *atual = rede->pessoas[pessoa].vizinhos;
+
+    // roda um loop por todos os vizinhos da pessoa
+    while (atual != NULL) {
+        // cria uma variável que guarda o índice do vizinho atual
+        int v = atual->indice;
+
+        // verifica se o vizinho não foi visitado
+        if (!visitado[v]) {
+            // visita o resto da bolha a partir do vizinho por meio de uma recursão
+            dfs(rede, v, visitado);
+        }
+
+        // aponta para o próximo vizinho da pessoa
+        atual = atual->prox;
+    }
+}
